@@ -1,0 +1,111 @@
+\documentclass{article}
+
+\input{estructura.tex}
+
+\begin{document}
+
+\section*{Qué es un Sistema Operativo?}
+
+\noindent
+Un sistema operativo es un software que permite a las aplicaciones interactuar con el hardware de la computadora. El software que contiene componentes fuentes del sistema operativo es llamado \textit{kernel}. Este se encuentra en un amplio rango de dispositivos desde celulares hasta computadoras.
+
+\noindent
+Cuando un usuario solicita a la computadora que realice una acción, El sistema operativo maneja el software y el hardware para producir el resultado deseado. 
+
+\section*{Historia de los Sistemas operativos}
+
+\subsection*{1940 y 1950}
+\noindent
+En 1940 las computadoras \textbf{no incluían sistemas operativos}. Los programadores a menudo ingresaban en lenguaje de máquina \textbf{bit a bit} en filas de interruptores mecánicos, eventualmente, los programadores ingresaban sus programas en lenguaje de máquina en \textbf{tarjetas perforadas}. Luego, en \textbf{lenguaje ensamblador}.
+
+\noindent
+El primer sistema operativo se implemento a principio de 1950. Estos sistemas ejecutaban un \textbf{job\footnote{Conjunto de instrucciones de programa que corresponden a una tarea particular} a la vez}. Utilizaban tecnicas para hacer las transiciones entre jobs eficientemente para maximizar la utilización de sistema de computadora. Estas computadoras eran llamadas \textbf{flujo único} o \textbf{sistema de procesamiento por baches}.
+
+\noindent
+Los programadores a menudo requerian el control de los recursos del sistema. Esto era un lento, dificultoso y tedioso trabajo. Los sistemas requerían que el programa sea cargado en memoria para correr el programa.
+
+\subsection*{1960}
+
+\noindent
+Ejecutaban \textbf{varios jobs a la vez}. Los sistemas incluían muchos dispositivos perifericos. Un job podían usar el procesador por un cierto periodo de tiempo antes de ejecutar una operación I/O en uno de los dispositivos perifericos del sistema. En este moemnto el procesador \textbf{estaba ocioso} esperando porque se completara una operación I/O.
+
+\noindent
+Permitían a un job utlizar el procesador mientras otros jobs usaban dispositivos perifericos. Algunos jobs utilizaban mas el procesador \textbf{(Procesador-bounds jobs)} y algunos utilizaban mas los dispositivos perifericos \textbf{(I/O-biunds jobs)}. Los Sistemas operativos desarrollaban sistemas \textbf{multiprogramación} que manejaban varios jobs a la vez. El \textbf{grado de multipromación} de un sistema indica cuantos trabajos pueden ser ejecutado a la vez.
+
+\noindent
+En un entorno multiprogramación, \textbf{administrar los recurso} era el objetivo principal (se podía llegar a deadlock o inanición).
+
+\noindent
+Los sistemas operativos mas avanzados eran desarrollados para dar servicio a \textbf{multiples usuarios interactivos a la vez}. Los \textbf{Timesharing systems} fueron desarrollados para soportar multiples usuarios simultaneamente.
+
+\noindent
+Muchos de los \textbf{timesharing systems} eran sistemas multimodos que soportaban procesamiento por baches y también \textbf{aplicaciones en tiempo real} las cuales intentan dar una respuesta dentro de un plazo determinado.
+
+%falta algo de 1960
+
+\subsection*{1970}
+Auge de UNIX y diseño concep­tual para portar y compartir herramientas; comienza el foco en portabilidad y modularidad. Se impulsa el desarrollo de redes.
+
+Los problemas de seguridad incrementaron con el amplio volumen de información pasando sobre lineas de comunicación vulnerables, la encriptación se volvio necesaria. La revolución de la \textbf{computadora personal} inicio a finales de 1970
+
+\subsection*{1980}
+
+\noindent
+Fue la decada de las computadoras personales y el workstation. Se facilito la comunicación pudiendo ser usada para transmitir data rapidamente y economicamente entre sistemas. Las computadoras personales eran demandadas por negocios para aumentar la productividad.
+
+\noindent
+Las computadoras personales eran faciles de aprender y usar, todo esto gracias a las \textbf{interfaces de usuario graficas}.
+
+\noindent
+Las computadoras distribuidas se generalizaron entre el modelo cliente/servidor. Los \textbf{clientes} eran usuarios que solicitaban varios servicios y los 
+\textbf{servers} son computadoras que realizan los servicios solicitados.
+
+\noindent
+Los objetivos de los ingenieros de software eran realizar la \textbf{reusabilidad de código} y la construcción de \textbf{prototipos} que los desarrolladores podian modificar en etapas tempranas del diseño de software
+
+\subsection*{1990}
+
+\subsection*{2000}
+
+\subsection*{Web World Wordwide}
+
+\section*{Bases de aplicaciones}
+
+Los sistemas operativos proveen una seria de interfaces de programación de aplicaciones (API) que los programadores usan para realizar manipulaciones detalladas de hardware y otras operaciones.
+
+Las APIS proveen llamadas al sistema por las cuales un programa de usuario le indica al sistema operativo que haga un trabajo
+
+\section*{Objetivos y componentes del sistema operativo}
+
+\subsection*{Componentes core de los sistemas operativos}
+
+Un usuario interctua con el sistema operativo por una o más aplicaciones, y aveces a travez de una aplicación especial llamada \textbf{shell}. Son interfaces basadas en texto que permite a usarios ejecutar comandos desde el teclado.
+
+Los componentes core son:
+\begin{itemize}
+    \item \textbf{process scheduler:} determina cuando y por cuanto un proceso se ejecutara en el procesador.
+    \item \textbf{memory manager:} determina cuando y como la memoria será asignada al proceso y que se hara cuando la memoria esté llena.
+    \item \textbf{I/O manager:} satisface solicitudes I/O de dispositivos de hardware.
+    \item \textbf{interprocess communication manager:} permite a procesos comunicarse con otros.
+    \item \textbf{file system manager:} organiza nombra colecciones de datos en dispositivos de almacenamiento y provee una interface para acceder a esos datos 
+\end{itemize}
+
+\subsection*{Objetivos de los sistemas operativos}
+
+Se esperan caracteristicas como:
+\begin{itemize}
+    \item \textbf{Eficiencia:} se espera un alto \textbf{rendimiento}\footnote{Cantidad de procesos ejecutados por unidad de tiempo} y un bajo promedio de turnaround time.
+    \item \textbf{Robusticidad:} el sistema no fallara debido a errores aislados o errores de hardware.
+    \item \textbf{Escalabilidad:} es capaz de usar recursos que se le agregaron. Un SO escalable es un atributo importante de los sistemas de multiprogramación.
+    \item \textbf{Extensible:} se adapta a nuevas tecnologias y provee capacidad de extender el SO para realizar tareas más allá de su diseño original.
+    \item \textbf{Portabilidad:} puede operar en muchas configuraciones de hardware.
+    \item \textbf{Seguridad:} previene a los usuarios y al software de acceder a servicios y recursos sin autorización. La \textbf{Protección} se refiere a mecanismos que implementan la politica de seguridad del sistema.
+    \item \textbf{Interactivo:} permite a aplicaciones responder rapidamente a acciones de usuarios, eventos. 
+\end{itemize}
+
+\section*{Arquitecturas de los sistemas operativos }
+
+\begin{itemize}
+    \item \textbf{Monolithic Architecture:}
+\end{itemize}
+\end{document}
