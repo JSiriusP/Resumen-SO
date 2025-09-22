@@ -106,6 +106,15 @@ Se esperan caracteristicas como:
 \section*{Arquitecturas de los sistemas operativos }
 
 \begin{itemize}
-    \item \textbf{Monolithic Architecture:}
+    \item \textbf{Monolithic Architecture:} Todos los componentes del sistema operativo está contenido en el kernel y puede comunicarse directamente con cualquier otro. El kernel ejecuta con acceso no restricto al sistema de computadora.
+    Es dificil de aislar el source de bugs y errores. Son susceptibles a daños por código malicioso.
+
+    %captura monoliticoSO
+
+    \item \textbf{Layered Architecture:} Cada capa se comunica exclusivamente con su capa inmediata. Las capas lowel-level proveen servicios para las higher-level utilizando interfaces para esconder su implementación.
+    
+    Son mas modulares que los sistemas monoliticos. Ya que se puede modificar una capa sin necesidad de modificar otra. Cada componente esconde como ejecuta sus jobs y estandarizan interfaces que otros componentes pueden usar para pedir sus servicios. La performance baja por los metodos adicionales que se invocan. También son susceptibles a código malicioso.
+
+    \item \textbf{Microkernel Architecture}
 \end{itemize}
 \end{document}
