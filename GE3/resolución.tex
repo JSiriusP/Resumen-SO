@@ -1,0 +1,187 @@
+%----------------------------------------------------------------------------------------
+%	
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	CONFIGURACION DOCUMENTO
+%----------------------------------------------------------------------------------------
+
+\documentclass{article}
+
+\input{estructura.tex}
+
+%----------------------------------------------------------------------------------------
+%	INFORMACION
+%----------------------------------------------------------------------------------------
+
+\title{\textbf{Guía de Estudio 3: }Administrador del Procesador \textit{"Niveles de Planificación"} --- Resolución}
+
+\author{Facundo N. Farias L.}
+
+\date{Universidad Nacional de San Luis --- 2025}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+
+%----------------------------------------------------------------------------------------
+%	RESOLUCIÓN
+%----------------------------------------------------------------------------------------
+
+\section{El \textit{administrador del procesador}, ¿cómo se organiza para realizar la planificación de los procesos? Explique y describa claramente.}
+
+El administrador el procesador se organiza para la planififación de los procesos haciendo uso de un enfoque multicapa para gestionar y asignar el tiempo del procesador
+a los procesos y lo hilos que compiten por él.
+
+La planifiación de procesos se divide en tres niveles principales:
+
+\begin{itemize}
+    \item \textbf{Planificación de alto nivel (largo plazo)}
+    \begin{itemize}
+        \item Determina cuáles son los programas admitidos por el sistema para el procesamiento.
+        \item Controla el grado de multiprogramación. \footnote{El grado de multiprogramación es la cantidad total de procesos admitidos en memoria en un tiempo dado.}
+        \item Determina cuales trabajos del sistema permitir para competir por los recursos.
+    \end{itemize}
+
+    \item \textbf{Planificación de nivel intermedio (mediano plazo)}
+    \begin{itemize}
+        \item Determina cuales procesos deben ser permitidos para competir por los recursos (procesadores).
+        \item Temporariamente suspende y resume la ejecución de procesos, mejorando así la operación del sistema.
+        \item Actúa como un buffer entre la admisión de \textit{jobs} y la asignación de procesadores a los procesos que representan a esos \textit{jobs}.
+    \end{itemize}
+    
+    \item \textbf{Planificación de bajo nivel (corto plazo)}
+    \begin{itemize}
+        \item Determina cuales procesos activos se asignaran al procesador cuando alguno quede disponible.
+        \item Asigna prioridades a cada proceso.
+    \end{itemize}
+
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cuáles son los objetivos comunes que debe satisfacer todo esquema de planificación?}
+
+Se debe considerar una variedad de factores cuando se desarrolla la disciplina de planificación, tales como:
+\begin{itemize}
+    \item \textbf{\textit{Maximize throughput}:} una disciplina de planificación debería intentar atender la cantidad
+    máxima de procesos por unidad de tiempo.
+    \item Maximizar el número de procesos interactivos que reciben tiempos aceptables de respuesta.
+    \item \textbf{\textit{Maximize resource utilization}:} el mecanismo de planificación deberían mantener los recursos de un sistema ocupado.
+    \item \textbf{\textit{Avoid indefinite postponement}:} Un proceso no debería experimentar un tiempo de espera indefinido antes o durante la ejecución.
+    \item \textbf{\textit{Enforce priorities}:} Si el sistema asigna prioridades a procesos, el mecanismo de planificador debería favorecer a los procesos con mayor prioridad.
+    \item \textbf{\textit{Minimice overhead}:} El overhead a menudo resulta en una perdida de recursos. Pero con invertir una parte de los recursos del sistema al overhead puede mejorar el rendimiento del sistema.
+    \item \textbf{\textit{Ensure predictability}:} Minimizando la varianza en el tiempo de respuesta, el sistema garantiza que el procesos recibiran servicios de nivel predecibles.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cuál es la diferencia entre los esquemas de planificación \textit{apropiativos} y \textit{no apropiativos}? ¿Qué políticas de planificación \textit{apropiativos} y 
+\textit{no apropiativos} hemos visto?}
+Estos esquemas se refieren a las diferentes maneras en que un sistema maneja la asignación de un procesador a los procesos y hilos (\textit{threads}). Veamos cada uno:
+
+\begin{itemize}
+    \item \textbf{Planificación No Apropiativa} 
+        \begin{itemize}
+            \item \textbf{Definición: }En este esquema, una vez que el procesador es asignado a un proceso, el mismo mantiene utilizando el procesador hasta que voluntariamente 
+            lo libera. Esto ocurre únicamente cuando el proceso termina, se bloquea, o explícitamente cede el control.
+            \item \textbf{Ejemplos de algoritmos: }FIFO, SJF No Apropiativo, Por Priodidad No Apropiativo.
+        \end{itemize}
+    \item \textbf{Planificación Apropiativa}
+        \begin{itemize}
+            \item \textbf{Definición: }Este esquema permite que un proceso se ejecute por un período de tiempo establecido (\textit{quantum}). Si el proceso siegue en ejecución 
+            al finalizar este tiempo es suspendido forzosamente, y otro proceso es escojido.
+            \item \textbf{Ejemplos de algoritmos: }Round Robin, SJF Apropiativo, Por Priodidad Apropiativo.
+        \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{Explique y describa claramente como trabajan cada una de las políticas de planificación dadas en la teoría.}
+\begin{itemize}
+    \item \textbf{First-In-First-Out (FIFO) Scheduling:} Los procesos son atendidos de acuerdo a su orden de llegada a la cola ready. FIFO es no apropiativo, una vez Un
+    proceso obtiene le CPU, el proceso corre hasta que termine, es justo porque planifica los de procesos de acuerdo al orden de llegada tratando a todos los procesos de
+    igual manera, pero es ineficiente ya que procesos largos hacen que procesos cortos esperen y peor aún si un proceso sin importancia hace que un proceso importante espere. 
+
+    \item \textbf{Round-Robin (RR) Scheduling:} Los procesos son atendidos como en FIFO pero se les da una cantidad de tiempo de procesador llamada \textit{quantum}. Si un proceso no termina antes de que
+    que el quantum expire, el sistema inserta el proceso al final de la ready queue y le asigna el procesador al siguiente proceso. Es efectivo para entornos interactivos en el que el sistema necesita 
+    garantizar tiempos razonables de respuesta. El sistema puede minimizar el overhead mediante mecanismos eficientes de \textit{context switching} y manteniendo los procesos en memoria principal.
+
+    \item \textbf{Shortest-Process-First (SPF) Scheduling:} Es una disciplina de planificación no apropiativa en el que el planificador selecciona el proceso en espera con menor tiempo
+    de ejecución estimado, reduce la media de espera comparado a fifo, pero aumenta la varianza especialmente para procesos largos.
+
+    El problema está en que se requiere conocimiento preciso de cuanto tiempo un proceso estará corriengo, y esta información usualmente no esta disponible, aparte que SPF debe confiar en estas estimaciones. Además
+    en el entorno de desarrollo el usuario rara vez conoce cuanto tiempo un proceso se ejecutará.
+    
+    \item \textbf{Priority Scheduling:} Cada proceso se le asigna una prioridad, y el proceso con mayor prioridad es atendido primero. Para prevenir que los procesos con mayor prioridad
+    corran indefinidamente, el planificador puede disminuir la prioridad del proceso que se está ejecutando en cada clock hasta que ocurra un context switching debido a otro proceso
+    con mayor prioridad. Otra forma sería a cada proceso se le asigna un quantum maximo para ejecutarse.
+
+    Las prioridades pueden ser asignadas estaticamente o dinamicamente.
+
+    \item \textbf{Multiples levels of queue scheduling:} Se basa en particionar la ready queue en varias colas separadas, en los cuales los procesos serán asignados a alguna cola en base a 
+    alguna propiedad de los mismos (cada queue tiene su planificador la cual es usualmente apropiativa), donde se encuentra la posibilidad de asignarle una fracción de tiempo a cada queue.
+
+    \item \textbf{Multilevel Feedback Queues:} Se basa en un conjunto de queues con distinta prioridad (mientras mayor sea el nivel mas prioridad tendrá un proceso), donde las queues de mayor nivel 
+    están implementadas como FIFO con quantum y la de menor nivel implementa Round Robin, cuando a un proceso se le acaba el quantum o tiene un I/O request renuncia al CPU y es insertado en la
+    queue siguiente. Algunas implementaciones ofrecen algunas adaptaciones
+    \begin{itemize}
+        \item Asign: si un proceso espera demasiado, puede subir de queue para evitar inanición.
+        \item Si libera CPU antes de agotar quantum, puede ganar prioridad.
+    \end{itemize}
+    Esta técnica puede generar inanición en procesos si las queues altas están siempre llenas y tiene mayor overhead por la lógica.
+\end{itemize}
+%----------------------------------------------------------------------------------------
+
+\section{¿Cuáles son los criterios de planificación que se tienen en cuenta para comparar los algoritmos de planificación?}
+Los algoritmos de planificación tienen diferentes propiedades, y la elección de un algoritmo en particular puede favorecer a una clase de procesos sobre otra. Para su elección 
+deberemos
+considerar las propiedades de los diferentes algoritmos:
+
+\begin{itemize}
+    \item \textbf{Utilización del procesador: }Lo que deseamos es mantener el procesador ocupado el mayor tiempo posible (entre \(40\%\) y \(90\%\)).
+    \item \textbf{Rendimiento (Throughput): }Una medida de trabajo es el número de procesos completados por unidad de tiempo, llamado \textit{throughput}. Si el procesador esta 
+    completando procesos, entonces el trabajo se esta haciendo.
+    \item \textbf{Tiempo de ejecución (Turnaround Time): }Es el intervalo de tiempo entre la llegada de un proceso hasta su finalización.
+    \item \textbf{Tiempo de espera (Waiting Time): }El algoritmo de planificación no afecta la cantidad de tiempo durante el cual un proceso se ejecuta o realiza operaciones 
+    de \textit{I/O}. Solo afecta la cantidad de tiempo que un procesa espera en la cola de \textit{ready}.
+    \item \textbf{Tiempo de respuesta (Response Time): }En un sistema interactivo el \textit{turnaround time} puede no ser el mejor criterio. Generalmente, un proceso puede 
+    producir alguna salida bastante temprano y continuar calculando nuevos resultados, mientras resultados anteriores se entregan al usuario. Así, otra medida de comparación es 
+    el tiempo desde la presentación de una solicitud hasta que se produce la primera respuesta.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué métricas son importantes respecto de la planificación y ejecución de los procesos? Explique y describa claramente.}
+
+\begin{itemize}
+    \item \textbf{Arrival Time: } Momento en el que un proceso entra al sistema (base para calcular otras metricas)
+    \item \textbf{Turnaround Time: } Tiempo total que un proceso estuvo en el sistema
+    \item \textbf{Waiting Time:} Tiempo en el que el proceso estuvo en la queue ready sin ejecutarse.
+    \item \textbf{Troughput:} Cantidad de procesos completados por unidad de tiempo.
+    \item \textbf{CPU utilization:} Es el porcentaje de uso que tiene un procesador
+    \item \textbf{Response time:} Es el intervalo de tiempo desde que un proceso es cargado hasta que brinda su primer respuesta
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{Sean \(S\) el tiempo promedio de cambio de contexto y \(t\) el tiempo promedio que toma a un proceso \textit{I/O bound} generar una petición de \(I/O\) (\(t \gg S\)).
+Analizar el efecto de cada uno de los siguientes quantums: \(q\) próximo a 0; \(q=S\); \(s<q<t\); \(q=t\); \(q>t\).}
+\begin{itemize}
+    \item \textbf{\(q\) próximo a 0: }Los procesos tendrán muchas interrupciones antes de generar una petición de \(I/O\), resultando en que el sistema trendrá un rendimiento 
+    muy bajo, debido al \textit{overhead} causado por a los cambios de contexto frecuentes.
+    \item \textbf{\(q=S\): }El sistema pasará la mayor parte del tiempo ocupado en cambios de contexto, lo que degradará el rendimiento del sistema.
+    \item \textbf{\(s<q<t\): }En este caso los procesos se ejecutarán un tiempo aceptable antes de ser interrumpidos, pero sin llegar a bloquearse debido a una petición de \(I/O\). 
+    Esto resulta en un rendimiento del sistema razonable.
+    \item \textbf{\(q=t\): }Los procesos se ejecutarán el tiempo justo para completarse antes de realizar una petición de \(I/O\). En este caso, el sistema es óptimo para procesos
+    \textit{I/O bound}.
+    \item \textbf{\(q>t\): }Los procesos liberarán el procesador antes de que el quantum expire, lo que tenderá a degradar el rendiemiento, debido a la espera innecesaria de otros
+    procesos por el procesador. En este caso, el sisetema se comportará como el sistema de planificación \textit{FIFO}.
+\end{itemize}
+
+
+%----------------------------------------------------------------------------------------
+
+\end{document}

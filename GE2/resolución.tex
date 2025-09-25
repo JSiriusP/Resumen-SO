@@ -1,0 +1,201 @@
+%----------------------------------------------------------------------------------------
+%	
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	CONFIGURACION DOCUMENTO
+%----------------------------------------------------------------------------------------
+
+\documentclass{article}
+
+\input{estructura.tex}
+
+%----------------------------------------------------------------------------------------
+%	INFORMACION
+%----------------------------------------------------------------------------------------
+
+\title{\textbf{Guía de Estudio 2: }Administador del Procesador --- Resolución}
+
+\author{Facundo N. Farias L.}
+
+\date{Universidad Nacional de San Luis --- 2025}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+
+%----------------------------------------------------------------------------------------
+%	RESOLUCIÓN
+%----------------------------------------------------------------------------------------
+
+\section{Defina los términos \textit{programa}, \textit{proceso}, \textit{tarea}. ¿Por qué los términos programa y proceso no son sinónimos? ¿Qué los diferencia?}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cómo se organiza el espacio de direcciones de un proceso?}
+
+La disposición de memoria de un proceso típicamente se divide en las siguientes secciones:
+
+\begin{itemize}
+    \item \textbf{Segmento de código (\textit{text section}):} Contiene el código ejecutable del programa.
+    \item \textbf{Segmento de datos (\textit{data sectiond}):} Variables globales.
+    \item \textbf{Segmento de memoria (\textit{heap section}):} Memoria dinámica asignada durante el periodo de ejecución del programa.
+    \item \textbf{Segmenteo de pila (\textit{stack section}):} Almacenamiento temporal de datos al invocar funciones (como parametros de funciones, direcciones de retorno,
+    y variables locales).
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.25\textwidth]{processAddressSpace.png}
+        \caption{Espacio de direcciones de un proceso}
+        \label{fig=processAddressSpace}
+    \end{figure}
+
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cómo es el ciclo de vida de un proceso de 3 estados y sus transiciones? Grafique}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cómo es el diagrama del ciclo de vida de un proceso de 5 estados y sus transiciones? ¿Por qué surgió este diagrama?}
+Los 5 estados son:
+\begin{enumerate}
+    \item \textbf{Ready:} El procesa está en memoria principal
+    \item \textbf{Blocked:} El proceso está en memoria principal y esperando por un evento.
+    \item \textbf{Running:} El proceso está actualmente en ejecución.
+    \item \textbf{Blocked/Suspended:} El proceso está en memoria secundaria y esperando por un evento.
+    \item \textbf{Ready/Suspended:} El proceso está en memoria sencudaria pero listo para ejecutarse en cuanto se cargue a memoria principal. 
+\end{enumerate}
+
+Las transiciones entre estso estados son:
+\begin{itemize}
+    \item \textbf{Blocked \(\rightarrow\) Blocked/Suspended:} Si no hay ningún proceso listo, entonces al menos uno de los procesos bloqueados se suspende para hacer espacio en
+    memoeria para otro proceso que no esté bloqueado. Esta transición puede realizarse incluso aunque hayan procesos listos disponibles.
+    \item \textbf{Bloqued/Suspended \(\rightarrow\) Ready/Suspended:} Un proceso en el estado \textit{Bloqued/Suspended} pasa a \textit{Ready/Suspended} cuando ocurre el evento
+    por el cual estaba esperando.
+    \item \textbf{Ready/Suspended \(\rightarrow\) Ready:} Cuando no haya procesos listos en memoria principal, el SO necesitará traer uno para continuar con la ejecución. Además,
+    puede ocurrir que un proceso en el estado \textit{Ready/Suspended} tenga mayor prioridad que cualquiera de los procesos en el estado \textit{Ready}. En cuyo caso, el diseñador
+    del SO puede dictar que es más importante obtener el proceso de mayor prioridad. 
+    \item \textbf{Ready \(\rightarrow\) Ready/Suspended:} Normalmente, el SO va a preferir suspender un proceso bloqueado que uno listo, dado que el proceso listo puede ser 
+    ejecutado, mientras que el bloqueado está ocupando espacio en memoria y sin poder ser ejecutado. Sin embargo, puede ser necesario suspender un proceso listo si es la única
+    manera de liberar un bloque de memoria suficientemente grande de memoria principal. Además, el SO puede elegir suspender un proceso listo de menor prioridad en lugar de un
+    proceso bloqueado si cree que éste último va a estar listo pronto.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{La tabla de procesos de un usuario ¿Cómo se organiza con los PCBs? Grafique.}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué información importante se puede alojar en el PCB?}\label{sec:pcb}
+Un PCB (\textit{Process Control Block})
+\footnote{Un descriptor de proceso o PCB mantiene información que el SO necesita para identificar un proceso en ejecución.}
+mantiene información de:
+\begin{itemize}
+    \item \textbf{PID (Process Identification Number):} Valor asignado que se le asigna a un proceso al momento de ser creado para su posterior identificación.
+    \item \textbf{Estado:} \textit{Ready}, \textit{running} o \textit{blocked}, por ejemplo.
+    \item \textbf{PC:} Contiene la dirección de la próxima instrucción a ser 
+ejecutada por el procesador.
+    \item \textbf{Cronograma de CPU:} Incluye la prioridad del proceso, punteros a colas de cronogramas y otra información de los parámetros del cronograma.
+    \item \textbf{Credenciales:} Información que determina los recursos a los que el proceso puede acceder.
+    \item \textbf{Puntero al proceso padre:} Es decir, proceso que creó el proceso actual.
+    \item \textbf{Puntero al proceso hijo:} Es decir, proceso creado por el proceso actual.
+    \item \textbf{Registros de CPU:} Estos varían en número y tipo según la arquitectura implementada. Acumuladores, registros de índice, punteros de pila y registros de propósito
+    general, además de cualquier información de códigos de condición. Junto al PC, esta información debe ser guardada cuando ocurre una interrupción, para permitir que el proceso se
+    restaure correctamente al momento de ser reprogramado para ejecutarse.
+    \item \textbf{Manejo de memoria:}  Elementos como el valor de los registros base y límite, y las tablas de página, o las tablas de segmentos, dependiendo del sistema de memoria
+    utilizado por el SO. 
+    \item \textbf{Contable:} Cantidad de CPU y tiempo real usado, tiempos límite, números de cuenta, números de job o proceso, etc.
+    \item \textbf{Estado de \textit{E/S}:} Lista de los dispositivos de \textit{E/S} asignados al proceso, lista de archivos abiertos, etc.
+\end{itemize}
+
+El SO mantiene la información de los punteros al PCB de cada proceso en una \textit{tabla de procesos}.
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué necesita el sistema operativo para poder seguir la pista de cada uno de los procesos activos en el sistema?}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué información mantiene el sistema operativo de cada uno de los procesos activos para su administración? ¿dónde se encuentra esa información?}
+Ídem a la sección \ref{sec:pcb}.
+
+%----------------------------------------------------------------------------------------
+
+\section{Responda:}
+
+\subsection{¿Qué es un cambio de “cambio de contexto” (context switching)?}
+Cambiar el núcleo de la CPU a otro proceso requiere realizar un guardado del estado del proceso actual y una restauración del estado de un proceso diferente. Esta tarea se conoce
+como \textit{Context Switching}. Son una operación escencial en la multiprogramación.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{contextSwitching.png}
+    \caption{Cambio de contexto}
+    \label{fig=contextSwitching}
+\end{figure}
+
+
+\subsection{¿Cuáles son los eventos que provocan un context switching?}
+\begin{itemize}
+    \item \textit{Interrupciones} como de reloj o quantum y E/S.
+    \item \textit{Bloqueo de proceso/hilo}
+    \item \textit{Finalización/salida de un proceso/hilo}
+    \item \textit{Creación de un proceso/hilo}
+    \item \textit{Apropiación de un proceso/hilo de mayor prioridad}
+\end{itemize}
+
+\subsection{¿Quién es el encargado de llevar a cabo las acciones necesarias para realizar el cambio de contexto?}
+Cuando ocurre un context switch, el \textit{kernel} es el encargado de almacenar el contexto del proceso anterior en su correspondiente PCB y carga el contexto guardado del nuevo 
+proceso programado para ejecutarse.
+
+\subsection{¿Qué información debe salvarse y dónde se almacena?}
+Escencialmente la información que se guarda incluye los registros de CPU, el estado del proceso, y la información de manejo de memoria. Esta información se almacena en el PCB del
+proceso en ejecución al momento de realizar el context switch.
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué es una interrupción? ¿Cómo es el procesamiento de una interrupción?}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cómo se clasifican las interrupciones?}
+Segun la especificación \textit{Intel IA-32} se distinguen dos tipos de señales que un procesador puede recibir:
+\begin{itemize}
+    \item \textbf{Interrupciones:} Notifican al procesador que un evento ha ocurrido. Algunos de estos eventos pueden ser:
+        \begin{itemize}
+            \item \textbf{E/S:} Son iniciadas por componentes de entrada/salida. Notifican al procesador que el estado de un canal o dispositivo cambió. Interrupciones de \textit{E/S}
+            son causadas cuando una operación de \textit{E/S} se completa, por ejemplo.
+            \item \textbf{Reloj:}Un sistema puede tener dispositivos que generan interrupciones periódicamente. Estas interrupciones permiten al sistema operativo determinar si
+            el \textit{quantum} de un proceso ha expirado.
+            \item \textbf{Interrupciones del Interprocesador:} Permiten a un procesador enviar un mensaje a otro en un sistema multiprocesador.
+        \end{itemize} 
+    \item \textbf{Excepciones:} Indican un que un error ha ocurrido, ya sea en hardware o como resultado de una instrucción de software. Las excepciones se clasifican en:
+        \begin{itemize}
+            \item \textbf{Falla:} Son causadas por una gran variedad de problemas que pueden ocurrir a medida que las instrucciones de lenguaje máquina de un programa son ejecutadas.
+            \item \textbf{Trampa:} Generados por excepciones como \textit{overflow} (cuando el valor almacenado por un registro excede la capacidad del registro) y cuando el controlador
+            del programa llega a un \textit{breakpoint} en el código.            
+            \item \textbf{Aborto:} Ocurren cuando el procesador detecta un error del cual un proceso no se puede recuperar.
+        \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cómo se implementa un sistema operativo multitareas? Emplee los mecanismos de interrupciones y tenga en cuenta los pasos del ejercicio anterior.}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿A qué se refiere cuando se habla de comunicación entre procesos?}
+Un proceso se dice que está cooperando si puede afectar o puede ser afectado por otro proceso en ejecución del sistema. Esta cooperación requiere un mecanismo de \textit{comunicación
+entre procesos} (\textit{IPC}) que les permita intercambiar información --- es decir, enviar y recibir información uno del otro ---.
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué son las señales y cómo se utilizan? ¿Los procesos que pueden hacer con ellas?}
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
