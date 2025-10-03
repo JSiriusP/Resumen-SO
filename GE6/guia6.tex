@@ -1,0 +1,54 @@
+\chapter*{Bloqueo Mutuo}
+
+\section*{Conceptos chetos}
+\begin{itemize}
+    \item Los recursos de un sistema son particionados en varios tipos (espacio de memoria, ciclos de CPU, archivos, dispositivos de
+E/S), cada uno de los cuales consiste de un número de instancias
+idénticas.
+    \item Si un proceso requiere una instancia de un tipo de recurso, la asignación de cualquier instancia del tipo satisface el requerimiento.
+\end{itemize}
+
+\section*{}
+
+\section*{Pregunta 2: Diferencias de Deadlock y Bloqueado}
+\subsection*{Explique las diferencias entre los términos “bloqueo mutuo o deadlock" y “bloqueado o
+bloqueo". ¿Existen algunas similitudes entre ambos términos?}
+
+\textbf{bloqueo:} es un \textit{estado de un proceso} que ocurre cuando un evento no puede continuar porque espera un recurso o un evento externo. Es \textit{temporal} ya que cuando la condición se cunple, el proceso pasa a estado ready para seguir compitiendo por el procesador.
+
+\textbf{Deadlock:} es un conjunto de procesos queda bloqueado permanentemente esperando la asignación de un recurso que está siendo utilizado por otro proceso.
+
+Las similitudes serían que en los dos casos se espera por un evento o asignación de algún recurso. Por lo que no puede ejecutarse
+
+\section*{Pregunta 4: Recursos}
+\subsection{¿Qué se entiende por recursos? De ejemplos}
+
+Un recurso es cualquier componente de software o hardware que un proceso necesita para ejecutarse.
+
+Los recursos de un sistema son particionados en varios tipos
+(espacio de memoria, ciclos de CPU, archivos, dispositivos de E/S), cada uno de los cuales consiste de un número de instancias idénticas.
+
+Se consideran los recursos como apropiativos, como el procesador o la memoria principal. Pero ciertos recursos son no apropiativos, no pueden sacarse del proceso al cual está asignado hasta que el proceso voluntariamente lo deje. Otros recursos
+pueden ser compartidos compartido entre varios procesos mientras otros solo puede ser usado por un único proceso.
+
+\section*{Pregunta 5: Condiciones para el deadlock}
+\subsection*{Pregunta 5: ¿Cuáles son las condiciones necesarias para que suceda el bloqueo mutuo? Explique
+brevemente cada una.}
+\begin{itemize}
+    \item \textit{mutual exclusión:} Un recurso es asignado exclusivamente a un proceso a la vez.
+    \item \textit{wait-for:} Un proceso que adquiere un recurso exclusivo puede tener ese recurso mientras otros procesos esperan para obtener el recurso.
+    \item \textit{no-preemption:} Cuando un proceso obtiene un recurso, el sistema no puede quitarle el control hasta que termine de utilizarlo.
+    \item \textit{circular-wait:} Dos o mas procesos estan bloqueados en una cadena circular en la cual cada proceso esta esperando por uno o mas recursos que el proceso siguiente de la cadena mantiene.  
+\end{itemize}
+
+\section*{Pregunta 6: Soluciones del deadlock}
+\subsection*{¿Cuáles son las áreas principales de interés para la solución del bloqueo mutuo? Explicar cada una de ellas}
+
+Las áreas de principal interes para la solución del deadlock son:
+\begin{itemize}
+    \item \textit{Deadlock avoidance:} Se debe condicionar al sistema a eliminar cualquier posibilidad de que se produzca un deadlock. La prevención es una buena solución para evitar el deadlock, pero los metodos de prevención pueden resultar en una pobre utilización de recursos.
+    \item \textit{Deadlock avoidance:} La meta es imponer condiciones menos estrictas que el deadlock prevention como intento de obtener una mejor utilización de recursos.
+    \item \textit{Deadlock detection:} El objetivo es determinar cuando un deadlock ha ocurrido, identificar los procesos y recursos que están en deadlock.
+    \item \textit{Deadlock recovery:} Recupera el sistema del deadlock para que se pueda seguir operando y los procesos que estaban en deadlock puedan completar su ejecución y liberar sus recursos.
+\end{itemize}
+
