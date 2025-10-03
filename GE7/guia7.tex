@@ -1,0 +1,53 @@
+\chapter{Administrador de la Memoria “Organización y Administración de la Memoria Real”}
+
+\section{Ejercicio 2}
+\subsection{Explique a qué nos referimos cuando nos referimos a direcciones lógicas y espacio de
+direcciones lógicas.}
+
+Una dirección generada por la CPU es comúnmente referenciada como Dirección Lógica. El conjunto de direcciones lógicas generadas por un programa es referenciado como espacio de direcciones lógicas.
+
+\section{Ejercicio 4}
+\subsection{¿Quién se encarga del mapping (mapeo) de direcciones virtuales a físicas?}
+El mapping de direcciones virtuales a físicas está a cargo de la unidad de administración de memoria\footnote{Determina cuando y como la memoria sera asignada a un proceso y que se hara cuando la memoria principal este llena}
+
+\section{Ejercicio 6}
+\subsection{Dentro de las estrategias de administración de la memoria}
+
+\begin{itemize}
+    \item \textbf{¿Cómo es su clasificación y mencione brevemente en qué consisten cada una?}
+    \begin{itemize}
+        \item \textbf{Fetch strategies:} determina cuando mover la proxima pieza de programa o dato de memoria principal a memoria secundaria.
+        \item \textbf{Placement strategies:} Las estrategias de ubicación determinan dónde debe el sistema colocar los programas o datos entrantes en la memoria principal.
+        \item \textbf{Replacement strategies:} Cuando la memoria está demasiado llena para acomodar un nuevo programa, el sistema debe eliminar parte (o la totalidad) del programa o los datos que residen actualmente en la memoria. La estrategia de reemplazo del sistema determina qué parte eliminar.
+    \end{itemize}
+    \item \textbf{Mencione los dos tipos de estrategias de obtención o búsqueda y describa cuándo es más
+apropiado usar una o la otra.}
+
+    \item \textbf{Explique las estrategias de ubicación o asignación: Primer-Ajuste, Mejor-Ajuste y Peor-Ajuste.
+¿Qué ventajas o desventajas poseen?}
+    \begin{itemize}
+        \item \textbf{First-fit strategy:} El sistema coloca un incoming job en memoria principal en el primer hueco disponible que sea lo suficientemente grando para guardarlo.
+        \item \textbf{Best-fit strategy:} El sistema coloca un incoming job en un hueco de memoria principal en el cual quepa mas ajustado y en el cual deja la menor cantidad de espacio sin uso.
+        \item \textbf{Worst-fit strategy:} Esta estrategia propone colocar un trabajo en la memoria principal en el espacio donde peor encaja
+    \end{itemize}
+
+\section*{Ejercicio 8}
+\subsection*{Explique la Asignación de Memoria Contigua - Único Usuario.}
+
+%no 
+%\begin{itemize}
+%    \item Un usuario tiene control de la máquina completa.
+%    \item Originalmente sin sistema operativo en la computadora el programador escribía el código para realizar la administración de recursos.
+%    \item Despues aparacieron el sistema de control de entrada-salida.
+%    \begin{itemize}
+%        \item Librerias de código pre-escrito para administrar dispositvos de I/O.
+%        \item Precuros de los sistemas operativos
+%    \end{itemize}
+%\end{itemize}
+%
+%Una manera en la cual un diseñador de software podría superar la limitación de memoria era crear overlays. Lo cual permitia al sistema ejecutar programas tan grandes como la memoria principal.
+%
+%Los progamadores deividfen el programa en seccionaes logicas. Cuando el programa no necesita la memoria para una sección, el sistema puede reemplazar una parte o la totalidad con la memoria de una sección necesaria.
+%
+%Los overlays permiten a programadores extender la memoria principal. SIn embargo, se requiere cuidado y un planeamiento de cosnumo de tiempo
+\end{itemize}
