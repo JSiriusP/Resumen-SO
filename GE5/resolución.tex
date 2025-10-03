@@ -1,0 +1,98 @@
+%----------------------------------------------------------------------------------------
+%	
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	CONFIGURACION DOCUMENTO
+%----------------------------------------------------------------------------------------
+
+\documentclass{article}
+
+\input{estructura.tex}
+
+%----------------------------------------------------------------------------------------
+%	INFORMACION
+%----------------------------------------------------------------------------------------
+
+\title{\textbf{Guía de Estudio N°5:} Admin. del Procesador ``Sincronización de Procesos'' --- Resolución}
+
+\author{Facundo N. Farias L.}
+
+\date{Universidad Nacional de San Luis --- 2025}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+
+%----------------------------------------------------------------------------------------
+%	RESOLUCIÓN
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué es un proceso cooperativo?}
+Un proceso se define como \textbf{cooperativo si puede afectar o ser afectado por otros procesos que se ejecutan en el sistema}.
+
+Si un proceso \textbf{comparte datos con otros procesos}, se considera un proceso cooperante.
+
+\subsubsection*{Requisitos y mecanismos para la cooperación}
+\begin{enumerate}
+    \item \textbf{Ejecución concurrente:} La cooperación requiere la ejecución concurrente de los procesos involucrados.
+    \item \textbf{Mecanismos de comunicación:} Se requieren mecanismos de comunicación. Los procesos cooperantes necesitan un mecanismo de \textbf{Interprocess Communication (IPC)} que les permita intercambiar datos. Los dos modelos fundamentales para el IPC son la memoria compartida y el paso de mensajes.
+    \item \textbf{Mecanismos de sincronización:} Se requieren mecanismos de sincronización. El acceso concurrente a datos compartidos puede generar inconsistencia en los datos, por lo que los mecanismos de sincronización son necesarios para garantizar la ejecución ordenada de los procesos cooperantes.
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿A qué se refiere cuando se habla de condición de competencia/carrera?}
+\textbf{Race condition} (condicion de carrera/competencia) es una situación que ocurre cuando múltiples procesos o threads \textbf{concurrentes} acceden y manipulan datos compartidos, y el \textbf{resultado final de la ejecución depende del orden o momento particular} en que tienen lugar estos accesos, es decir, el valor final lo determinará el último acceso.
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué es la espera activa (busy waiting)?}
+\textbf{Busy waiting (spin waiting)} o espera ocupada, es una técnica utilizada en programación concurrente donde un proceso o thread verifica continuamente una condición que debe cumplirse para que el proceso pueda continuar.
+
+En la espera ocupada, el proceso o thread bloqueado no realiza ninguna actividad productiva, sino que consume tiempo de procesador al permanecer en un bucle cerrado (bucle infinito) testeando continuamente una variable hasta que aparece el valor o estado deseado.
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Qué debe cumplir una solución al problema de las secciones críticas? Explique cada una de ellas.}
+Cualquier servicio o capacidad que dé soporte para la exclusión mutua debe cumplir:
+\begin{itemize}
+    \item Debe cumplirse la \textbf{exclusión mutua}.
+    \item No puede permitirse el \textbf{interbloqueo} o la \textbf{inanición}.
+    \item Un proceso que se interrumpe en su sección crítica debe hacerlo \textbf{sin interferir} con los otros procesos.
+    \item Cuando ningún proceso está en su sección crítica, cualquier proceso que \textbf{solicite entrar en la suya} debe poder haberlo.
+    \item \textbf{No se debe hacer suposiciones} sobre la velocidad relativa de los procesos o el número de procesadores.
+    \item Un proceso permanece en su sección crítica solo por un \textbf{tiempo finito}.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+
+\section{¿Cómo se clasifican las soluciones para el problema de las secciones críticas? Explique cada una de ellas.}
+Las soluciones pueden ser de los siguientes tipos:
+\begin{itemize}
+    \item \textbf{Por Software:} Como los algoritmos de Dijkstra, Dekker (1.ª, 2.ª, 3.ª y 4.ª versión), Peterson o Lamport Bakery para la exclusión mutua. Estos algoritmos \textbf{se basan únicamente en construcciones lógicas y variables compartidas entre procesos}. Estas soluciones pueden implicar una espera activa (busy waiting), en la que un proceso verifica constantemente una condición en un loop consumiendo CPU, lo que reduce la eficiencia. 
+    \begin{itemize}
+        \item \textbf{Soporte del SO / Alto Nivel:}
+        \begin{itemize}
+            \item \textbf{Candado Mutex:} Proporciona exclusión mutua al requerir que un proceso adquiera un candado antes de ingresar a una sección crítica y lo libere al salir. 
+            \item \textbf{Semáforos:} Al igual que los candados mutex, pueden usarse para proporcionar exclusión mutua. Sin embargo, mientras que un candado mutex tiene un valor binario para indicar si está disponible o no, un semáforo tiene un valor entero y, por lo tanto, puede usarse para resolver una variedad de problemas de sincronización. 
+            \item \textbf{Monitores:} Es un tipo de datos abstracto que proporciona una forma de sincronización de procesos de alto nivel. Encapsula los datos compartidos y los procedimientos que operan sobre ellos, asegurando que solo un proceso esté activo dentro del monitor en un momento particular. Un monitor usa variables de condición que permiten a los procesos esperar o avisar que las condiciones sean verdaderas.
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{Por Hardware:} Incluyen barreras de memoria; instrucciones de hardware, como la instrucción de comparar e intercambiar; y variables atómicas. Estas barreras inhiben temporalmente las interrupciones durante la ejecución de la sección crítica. En entornos multiprocesador, deshabilitar las interrupciones es complejo y afecta el rendimiento. 
+\end{itemize}
+
+Las diversas herramientas que se pueden usar para resolver el problema de la sección crítica, así como para sincronizar la actividad de los procesos, pueden ser evaluadas bajo diferentes niveles de contención    \footnote{Situación en la que múltiples procesos o threads intentan acceder a un mismo bloque o dato.}. Algunas herramientas funcionan mejor bajo ciertas cargas de contención que otras.
+
+%----------------------------------------------------------------------------------------
+
+\section{Explique a qué se refiere cuando se habla de instrucciones atómicas.}
+Una \textbf{instrucción atómica} se refiere a una operación, o a una secuencia de una o más instrucciones, que está garantizada ser \textbf{indivisible} (o \textbf{ininterrumpible}). Esto significa que, una vez iniciada la instrucción u operación, ningún otro proceso puede interrumpirla, ver un estado intermedio ni interferir con ella hasta que la instrucción esté completamente terminada o bloqueada.
+
+La atomicidad garantiza el aislamiento de los procesos concurrentes.
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
